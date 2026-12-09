@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByteShop: Discord bots for your server</title>
+  <meta name="description" content="Ready-made Discord bots for moderation, tickets and economy, or a bot made to order. Host it yourself for free or let us keep it online 24/7.">
+  <meta name="theme-color" content="#191b38">
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235865F2'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to the bots</a>
+
+  <header class="top">
+    <a class="logo" href="#top" aria-label="ByteShop home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#5865F2"/><path d="M9 11h14M9 16h9M9 21h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      ByteShop
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#shop">Bots</a>
+      <a href="#hosting">Hosting</a>
+      <a href="#custom">Custom</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="https://discord.gg/ByteShop" rel="noopener">Join Discord</a>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <h1>Discord bots for your server, ready in 1 to 3 days.</h1>
+      <p>Pick a bot and choose how you want it. You order and pay in a private ticket in our Discord server.</p>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title" class="visually-hidden">Choose your bot</h2>
+
+      <fieldset class="menu" id="menu">
+        <legend class="visually-hidden">Bot</legend>
+        <noscript><p class="noscript">Turn on JavaScript to see the bots, or join our Discord server to see them there.</p></noscript>
+      </fieldset>
+
+      <aside class="receipt" aria-labelledby="receipt-title">
+        <h2 id="receipt-title">Your order</h2>
+        <div class="receipt-line">
+          <span id="r-name">Moderation Bot</span>
+          <span id="r-price" class="amount">€5</span>
+        </div>
+
+        <fieldset class="delivery" id="delivery">
+          <legend>How do you want it?</legend>
+          <label class="option">
+            <input type="radio" name="delivery" value="self" checked>
+            <span class="option-box">
+              <span class="option-title">📥 Self-host</span>
+              <span class="option-price">free</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="hosted">
+            <span class="option-box">
+              <span class="option-title">☁️ Hosted by us</span>
+              <span class="option-price" id="r-hosting-price">+€2/month</span>
+            </span>
+          </label>
+          <p class="delivery-note" id="r-delivery-note"></p>
+        </fieldset>
+
+        <div class="total">
+          <span>To pay now</span>
+          <span id="r-total" class="amount">€5</span>
+        </div>
+        <p class="total-note" id="r-total-note"></p>
+
+        <a class="btn btn-wide" href="https://discord.gg/ByteShop" rel="noopener">Order in our Discord</a>
+        <p class="how" id="r-how"></p>
+        <p class="pay">Pay with <span id="r-pay"></span>. Payment details are only shared by staff in your ticket. Never pay someone who sends you a DM.</p>
+      </aside>
+    </section>
+
+    <section class="hosting" id="hosting" aria-labelledby="hosting-title">
+      <h2 id="hosting-title">Host it yourself, or let us keep it online</h2>
+      <p class="section-lead">You choose this per bot when you order. Both include 14 days of free bug fixes and support in the Customers area of our server.</p>
+      <div class="compare">
+        <div class="plan">
+          <h3>📥 Self-host</h3>
+          <p class="plan-price">Free</p>
+          <ul>
+            <li>You get the bot's code and a step-by-step guide.</li>
+            <li>Setting it up takes about 10 minutes, no coding needed.</li>
+            <li>The bot is online while your own computer or server is on.</li>
+          </ul>
+        </div>
+        <div class="plan plan-hosted">
+          <h3>☁️ Hosted by us</h3>
+          <p class="plan-price"><span id="hosting-price">€2</span> per month</p>
+          <ul>
+            <li>We keep your bot online 24/7. You only invite it to your server.</li>
+            <li>The first month is paid together with your order.</li>
+            <li>You pay per month in advance. If you don't renew, the bot goes offline until you pay again.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" aria-labelledby="steps-title">
+      <h2 id="steps-title">How ordering works</h2>
+      <ol class="steps">
+        <li><strong>Join our Discord server.</strong> Everything happens there, so you can always ask a question.</li>
+        <li><strong>Pick your bot in the order channel.</strong> A private ticket opens that only you and our staff can see.</li>
+        <li><strong>Choose self-host or hosted and pay.</strong> Staff send you the payment details in the ticket. Have a discount code? Use <code>/redeem</code> first.</li>
+        <li><strong>Get your bot.</strong> Ready-made bots within 1 to 3 days. You follow every step in your ticket.</li>
+      </ol>
+    </section>
+
+    <section class="custom" id="custom" aria-labelledby="custom-title">
+      <div class="custom-text">
+        <h2 id="custom-title">Need something that doesn't exist yet?</h2>
+        <p>We build bots to order, with your own commands, name and avatar. Tell us what you need in a ticket and we agree on the price and delivery time before we start. Custom bots start at <span id="custom-price">€10</span>.</p>
+        <p>These screenshots come from a custom bot we built for a Dutch community: a help menu with all its commands, suggestions with voting, a live ticket status and a ticket menu.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="img/custom/1.png" width="652" height="830" alt="A help message listing all commands of the bot, grouped into general, levels, tickets, giveaways, roles, channels, moderation and security." loading="lazy">
+        </figure>
+        <div class="gallery-side">
+        <figure class="shot">
+          <img src="img/custom/2.png" width="472" height="299" alt="A suggestion posted by the bot, with vote buttons and buttons for staff to approve or reject it." loading="lazy">
+        </figure>
+        <figure class="shot">
+          <img src="img/custom/3.png" width="399" height="226" alt="A ticket status message showing how fast tickets are answered right now." loading="lazy">
+        </figure>
+        <figure class="shot">
+          <img src="img/custom/4.png" width="487" height="174" alt="A support panel with a menu to pick a ticket category." loading="lazy">
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq-list" id="faq-list"></div>
+      <details class="terms">
+        <summary>Terms of sale</summary>
+        <ol id="terms-list"></ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <p class="foot-cta">Questions before you order? Ask them in our <a href="https://discord.gg/ByteShop" rel="noopener">Discord server</a>.</p>
+      <p>ByteShop is run by <a href="https://love4590.github.io/">Dylano Mell</a>. © <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
