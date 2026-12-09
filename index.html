@@ -53,15 +53,15 @@
           <label class="option">
             <input type="radio" name="delivery" value="self" checked>
             <span class="option-box">
-              <span class="option-title">📥 Self-host</span>
-              <span class="option-price">free</span>
+              <span class="option-title">📥 Buy the code</span>
+              <span class="option-price" id="r-self-price">€10</span>
             </span>
           </label>
           <label class="option">
             <input type="radio" name="delivery" value="hosted">
             <span class="option-box">
               <span class="option-title">☁️ Hosted by us</span>
-              <span class="option-price" id="r-hosting-price">+€2/month</span>
+              <span class="option-price" id="r-hosted-price">€3 + €2/month</span>
             </span>
           </label>
           <p class="delivery-note" id="r-delivery-note"></p>
@@ -81,23 +81,24 @@
 
     <section class="hosting" id="hosting" aria-labelledby="hosting-title">
       <h2 id="hosting-title">Host it yourself, or let us keep it online</h2>
-      <p class="section-lead">You choose this per bot when you order. Both include 14 days of free bug fixes and support in the Customers area of our server.</p>
+      <p class="section-lead">You choose this per bot when you order. Hosting is the cheapest way to start. Buying the code costs more once, but has no monthly costs. Both include 14 days of free bug fixes and support in the Customers area of our server.</p>
       <div class="compare">
         <div class="plan">
-          <h3>📥 Self-host</h3>
-          <p class="plan-price">Free</p>
+          <h3>📥 Buy the code</h3>
+          <p class="plan-price">From <span id="self-from">€10</span>, one time</p>
           <ul>
             <li>You get the bot's code and a step-by-step guide.</li>
+            <li>No monthly costs: you run the bot yourself.</li>
             <li>Setting it up takes about 10 minutes, no coding needed.</li>
             <li>The bot is online while your own computer or server is on.</li>
           </ul>
         </div>
         <div class="plan plan-hosted">
           <h3>☁️ Hosted by us</h3>
-          <p class="plan-price"><span id="hosting-price">€2</span> per month</p>
+          <p class="plan-price">From <span id="hosted-from">€3</span> + <span id="hosting-price">€2</span> per month</p>
           <ul>
             <li>We keep your bot online 24/7. You only invite it to your server.</li>
-            <li>The first month is paid together with your order.</li>
+            <li>A small one-time price, and the first month is paid together with your order.</li>
             <li>You pay per month in advance. If you don't renew, the bot goes offline until you pay again.</li>
           </ul>
         </div>
@@ -117,7 +118,7 @@
     <section class="custom" id="custom" aria-labelledby="custom-title">
       <div class="custom-text">
         <h2 id="custom-title">Need something that doesn't exist yet?</h2>
-        <p>We build bots to order, with your own commands, name and avatar. Tell us what you need in a ticket and we agree on the price and delivery time before we start. Custom bots start at <span id="custom-price">€10</span>.</p>
+        <p>We build bots to order, with your own commands, name and avatar. Tell us what you need in a ticket and we agree on the price and delivery time before we start. Custom bots start at <span id="custom-price">€20</span> hosted, or <span id="custom-code-price">€30</span> if you buy the code.</p>
         <p>These screenshots come from a custom bot we built for a Dutch community: a help menu with all its commands, suggestions with voting, a live ticket status and a ticket menu.</p>
       </div>
       <div class="gallery">

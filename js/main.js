@@ -42,7 +42,9 @@ const DETAILS = {
 };
 
 const isCustom = (p) => p.id === 'custom';
-const priceLabel = (p) => (isCustom(p) ? `from ${money(p.price)}` : money(p.price));
+const from = (p) => (isCustom(p) ? 'from ' : '');
+// One-time price for a delivery choice: buying the code, or hosted by us
+const priceOf = (p, choice) => (choice === 'hosted' ? p.hostedPrice : p.price);
 
 let product = shop.products[0];
 let delivery = 'self';
@@ -58,7 +60,7 @@ for (const p of shop.products) {
     <span class="item-body">
       <span class="item-emoji" aria-hidden="true">${p.emoji}</span>
       <span class="item-name">${p.name}</span>
-      <span class="item-price">${priceLabel(p)}${isCustom(p) ? '' : '<small>one-time</small>'}</span>
+      <span class="item-price">${from(p)}${money(p.price)}<small>or ${money(p.hostedPrice)} + ${money(p.hostingPrice)}/mo hosted</small></span>
       <span class="item-desc">${p.description}</span>
       <span class="item-details">
         <ul>${details.points.map((t) => `<li>${t}</li>`).join('')}</ul>
@@ -86,12 +88,13 @@ for (const input of document.querySelectorAll('input[name="delivery"]')) {
 function render() {
   const hosted = delivery === 'hosted';
   $('r-name').textContent = `${product.emoji} ${product.name}`;
-  $('r-price').textContent = priceLabel(product);
-  $('r-hosting-price').textContent = `+${money(product.hostingPrice)}/month`;
+  $('r-price').textContent = from(product) + money(priceOf(product, delivery));
+  $('r-self-price').textContent = from(product) + money(product.price);
+  $('r-hosted-price').textContent = `${from(product)}${money(product.hostedPrice)} + ${money(product.hostingPrice)}/month`;
   $('r-delivery-note').textContent = hosted ? shop.hosting.hosted : shop.hosting.selfHost;
 
-  const total = product.price + (hosted ? product.hostingPrice : 0);
-  $('r-total').textContent = isCustom(product) ? `from ${money(total)}` : money(total);
+  const total = priceOf(product, delivery) + (hosted ? product.hostingPrice : 0);
+  $('r-total').textContent = from(product) + money(total);
   const notes = [];
   if (hosted) notes.push(`Includes the 1st month of hosting. After that ${money(product.hostingPrice)} a month.`);
   if (isCustom(product)) notes.push('The final price is agreed in your ticket.');
@@ -101,8 +104,15 @@ function render() {
 }
 
 $('r-pay').textContent = shop.paymentMethods.map((m) => m.replace(/^\S+\s/, '')).join(' or ');
+const readyMade = shop.products.filter((p) => !isCustom(p));
+const custom = shop.products.find(isCustom);
 $('hosting-price').textContent = money(shop.hosting.pricePerMonth);
-$('custom-price').textContent = money(shop.products.find(isCustom)?.price ?? 10);
+$('self-from').textContent = money(Math.min(...readyMade.map((p) => p.price)));
+$('hosted-from').textContent = money(Math.min(...readyMade.map((p) => p.hostedPrice)));
+if (custom) {
+  $('custom-price').textContent = money(custom.hostedPrice);
+  $('custom-code-price').textContent = money(custom.price);
+}
 
 // ---------- FAQ and terms ----------
 $('faq-list').innerHTML = shop.faq

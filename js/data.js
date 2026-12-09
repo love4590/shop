@@ -8,7 +8,7 @@ window.SHOP = {
   ],
   "hosting": {
     "pricePerMonth": 2,
-    "selfHost": "You get the bot's code and a step-by-step guide, and run it yourself. No extra costs.",
+    "selfHost": "You buy the bot's code and get a step-by-step guide, and run it yourself. No monthly costs.",
     "hosted": "We keep your bot online 24/7. You only invite it to your server."
   },
   "faq": [
@@ -30,7 +30,7 @@ window.SHOP = {
     },
     {
       "q": "Can you host the bot for me?",
-      "a": "Yes! When you order, choose ☁️ Hosted by ByteShop and we keep your bot online 24/7 for a small monthly fee. Or choose 📥 Self-host and run it yourself for free."
+      "a": "Yes! When you order, choose ☁️ Hosted by ByteShop and we keep your bot online 24/7 for a small monthly fee. Hosting is also the cheapest way to start. Or choose 📥 Self-host: you buy the code and run it yourself, with no monthly costs."
     }
   ],
   "terms": [
@@ -48,7 +48,8 @@ window.SHOP = {
       "id": "moderation",
       "name": "Moderation Bot",
       "emoji": "🛡️",
-      "price": 4,
+      "price": 10,
+      "hostedPrice": 3,
       "hostingPrice": 2,
       "description": "Keep your server safe and clean.",
       "features": [
@@ -61,7 +62,8 @@ window.SHOP = {
       "id": "ticket",
       "name": "Ticket Bot",
       "emoji": "🎫",
-      "price": 6,
+      "price": 12,
+      "hostedPrice": 4,
       "hostingPrice": 2,
       "description": "Professional support through tickets.",
       "features": [
@@ -74,7 +76,8 @@ window.SHOP = {
       "id": "economy",
       "name": "Economy Bot",
       "emoji": "💰",
-      "price": 8,
+      "price": 15,
+      "hostedPrice": 5,
       "hostingPrice": 2,
       "description": "Coins, a shop and leaderboards for your community.",
       "features": [
@@ -87,9 +90,10 @@ window.SHOP = {
       "id": "custom",
       "name": "Custom Bot",
       "emoji": "⚙️",
-      "price": 10,
-      "hostingPrice": 2,
-      "description": "A bot fully made to order. Starting price.",
+      "price": 30,
+      "hostedPrice": 20,
+      "hostingPrice": 3,
+      "description": "A bot fully made to order. These are starting prices.",
       "features": [
         "Your own features",
         "Your own name & avatar"

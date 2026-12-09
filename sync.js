@@ -19,6 +19,7 @@ const data = {
     name: p.name,
     emoji: p.emoji,
     price: p.price,
+    hostedPrice: p.hostedPrice ?? p.price,
     hostingPrice: p.hostingPrice ?? config.hosting.pricePerMonth,
     description: p.description,
     features: p.features,
