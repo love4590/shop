@@ -206,6 +206,29 @@ code {
 .item-details ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; max-width: 60ch; }
 .item-details li::marker { color: var(--blurple-hi); }
 .item-details .extra { margin-top: 0.75rem; font-size: var(--step--1); color: var(--muted); }
+/* Screenshots of the selected bot: a row you can scroll sideways, shown close to real size so the text is readable */
+.item-shots {
+  display: flex;
+  align-items: flex-start; /* keep each screenshot at its own height */
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-bottom: 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--line) transparent;
+}
+.item-shots img {
+  flex: none;
+  /* never larger than the real screenshot, never wider than the box */
+  width: auto;
+  height: auto;
+  max-height: 15rem;
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #1a1a1e;
+  scroll-snap-align: start;
+}
 
 .receipt {
   position: sticky;
@@ -361,4 +384,5 @@ main h2 {
   .compare, .steps { grid-template-columns: 1fr; }
   .item-body { grid-template-columns: 2.25rem minmax(0, 1fr) auto; padding-right: 0.75rem; }
   .gallery { grid-template-columns: 1fr; }
+  .item-shots img { max-height: 11rem; }
 }

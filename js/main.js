@@ -14,6 +14,7 @@ const DETAILS = {
       'A log channel with a case number for every action',
     ],
     extra: 'Set up with one command: /setup',
+    shots: ['The /help command with all moderation commands', 'Setup turns on the spam filter and makes a log channel', 'The private log channel for your staff', 'The welcome message after adding the bot'],
   },
   ticket: {
     points: [
@@ -24,6 +25,7 @@ const DETAILS = {
       'Every closed ticket saved as a transcript and sent to the member',
     ],
     extra: 'Set up with one command: /setup',
+    shots: ['The ticket panel with an Open a ticket button', 'The question form members fill in', 'A new ticket with Claim and Close buttons', 'The transcript members get when their ticket closes'],
   },
   economy: {
     points: [
@@ -34,6 +36,7 @@ const DETAILS = {
       'Your own currency name and emoji, rewards and cooldowns',
     ],
     extra: 'Members can start right away with /daily',
+    shots: ['The /daily reward', 'The /balance card with rank and streak', 'Earning coins with /work', 'The welcome message after adding the bot'],
   },
   custom: {
     points: ['Your own commands and features', 'Your own name and avatar', 'Price and delivery time agreed in your ticket before we start'],
@@ -45,6 +48,17 @@ const isCustom = (p) => p.id === 'custom';
 const from = (p) => (isCustom(p) ? 'from ' : '');
 // One-time price for a delivery choice: buying the code, or hosted by us
 const priceOf = (p, choice) => (choice === 'hosted' ? p.hostedPrice : p.price);
+
+// Screenshots from Discord (copied by sync.js). Custom bots have their own section further down.
+function shotsHtml(p, details) {
+  if (isCustom(p) || !p.images?.length) return '';
+  const imgs = p.images.map((img, i) => {
+    const alt = details.shots?.[i] ?? `Screenshot ${i + 1} of the ${p.name}`;
+    const size = img.w ? ` width="${img.w}" height="${img.h}"` : '';
+    return `<img src="${img.src}"${size} alt="${alt}" loading="lazy">`;
+  });
+  return `<span class="item-shots">${imgs.join('')}</span>`;
+}
 
 let product = shop.products[0];
 let delivery = 'self';
@@ -66,6 +80,7 @@ for (const p of shop.products) {
         <ul>${details.points.map((t) => `<li>${t}</li>`).join('')}</ul>
         ${details.extra ? `<span class="extra">${details.extra}</span>` : ''}
         ${details.link ? `<a class="extra" href="${details.link.href}">${details.link.text}</a>` : ''}
+        ${shotsHtml(p, details)}
       </span>
     </span>`;
   const input = label.querySelector('input');

@@ -56,6 +56,28 @@ window.SHOP = {
         "Kick, ban & timeout",
         "Automatic spam filter",
         "Log channel for every action"
+      ],
+      "images": [
+        {
+          "src": "img/moderation/1.png",
+          "w": 668,
+          "h": 560
+        },
+        {
+          "src": "img/moderation/2.png",
+          "w": 692,
+          "h": 392
+        },
+        {
+          "src": "img/moderation/3.png",
+          "w": 827,
+          "h": 344
+        },
+        {
+          "src": "img/moderation/4.png",
+          "w": 605,
+          "h": 245
+        }
       ]
     },
     {
@@ -70,6 +92,28 @@ window.SHOP = {
         "Ticket panel with buttons",
         "Private ticket channels",
         "Logs of closed tickets"
+      ],
+      "images": [
+        {
+          "src": "img/ticket/1.png",
+          "w": 511,
+          "h": 196
+        },
+        {
+          "src": "img/ticket/2.png",
+          "w": 490,
+          "h": 405
+        },
+        {
+          "src": "img/ticket/3.png",
+          "w": 533,
+          "h": 253
+        },
+        {
+          "src": "img/ticket/4.png",
+          "w": 1089,
+          "h": 404
+        }
       ]
     },
     {
@@ -84,6 +128,28 @@ window.SHOP = {
         "Daily rewards",
         "Custom server shop",
         "Leaderboard"
+      ],
+      "images": [
+        {
+          "src": "img/economy/1.png",
+          "w": 451,
+          "h": 220
+        },
+        {
+          "src": "img/economy/2.png",
+          "w": 468,
+          "h": 247
+        },
+        {
+          "src": "img/economy/3.png",
+          "w": 532,
+          "h": 194
+        },
+        {
+          "src": "img/economy/4.png",
+          "w": 602,
+          "h": 278
+        }
       ]
     },
     {
@@ -97,6 +163,28 @@ window.SHOP = {
       "features": [
         "Your own features",
         "Your own name & avatar"
+      ],
+      "images": [
+        {
+          "src": "img/custom/1.png",
+          "w": 652,
+          "h": 830
+        },
+        {
+          "src": "img/custom/2.png",
+          "w": 472,
+          "h": 299
+        },
+        {
+          "src": "img/custom/3.png",
+          "w": 399,
+          "h": 226
+        },
+        {
+          "src": "img/custom/4.png",
+          "w": 487,
+          "h": 174
+        }
       ]
     }
   ]
