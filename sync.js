@@ -1,5 +1,5 @@
 // Copies products, prices, hosting, FAQ, terms and payment methods from the shop bot's config.json
-// to js/data.js, so the website always shows the same prices as Discord.
+// to js/data.js and index.html, so the website always shows the same prices as Discord.
 // Run after changing config.json:   node sync.js
 const fs = require('fs');
 const path = require('path');
@@ -48,5 +48,27 @@ const data = {
 
 const out = `// Made by sync.js from the shop bot's config.json. Do not edit by hand: change config.json and run "node sync.js".\nwindow.SHOP = ${JSON.stringify(data, null, 2)};\n`;
 fs.writeFileSync(path.join(__dirname, 'js', 'data.js'), out);
+// Writes the bots, FAQ, terms and prices straight into index.html, so search engines, link previews
+// and visitors without JavaScript see the whole page. js/main.js only adds the clicking.
+const view = require('./js/render.js')(data);
+const htmlFile = path.join(__dirname, 'index.html');
+let html = fs.readFileSync(htmlFile, 'utf8');
+const between = (name, content) => {
+  const re = new RegExp(`(<!-- sync:${name} -->)[\\s\\S]*?(\\n\\s*<!-- /sync:${name} -->)`);
+  if (!re.test(html)) throw new Error(`Marker <!-- sync:${name} --> missing in index.html`);
+  html = html.replace(re, (_, open, close) => `${open}\n        ${content}${close}`);
+};
+const setText = (id, text) => {
+  const re = new RegExp(`(<(\\w+)[^>]*\\bid="${id}"[^>]*>)[^<]*(</\\2>)`);
+  if (!re.test(html)) throw new Error(`Element #${id} missing in index.html`);
+  html = html.replace(re, (_, open, tag, close) => open + text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + close);
+};
+between('menu', view.menuHtml());
+between('faq', view.faqHtml());
+between('terms', view.termsHtml());
+const texts = { ...view.fixedText, ...view.summary(data.products[0], 'self'), year: String(new Date().getFullYear()) };
+for (const [id, text] of Object.entries(texts)) setText(id, text);
+fs.writeFileSync(htmlFile, html);
+
 const images = data.products.reduce((n, p) => n + p.images.length, 0);
-console.log(`✅ js/data.js updated: ${data.products.length} products, ${images} screenshots, hosting ${data.currency}${data.hosting.pricePerMonth}/month`);
+console.log(`✅ js/data.js and index.html updated: ${data.products.length} products, ${images} screenshots, hosting ${data.currency}${data.hosting.pricePerMonth}/month`);

@@ -6,6 +6,14 @@
   <title>ByteShop: Discord bots for your server</title>
   <meta name="description" content="Ready-made Discord bots for moderation, tickets and economy, or a bot made to order. Host it yourself for free or let us keep it online 24/7.">
   <meta name="theme-color" content="#191b38">
+  <!-- Link previews in Discord, WhatsApp and other apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ByteShop">
+  <meta property="og:url" content="https://love4590.github.io/shop/">
+  <meta property="og:title" content="ByteShop: Discord bots for your server">
+  <meta property="og:description" content="Moderation, ticket and economy bots, or one made to order. Buy the code, or let us host it from €3 + €2 a month.">
+  <meta property="og:image" content="https://love4590.github.io/shop/img/ticket/1.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235865F2'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -38,14 +46,75 @@
 
       <fieldset class="menu" id="menu">
         <legend class="visually-hidden">Bot</legend>
-        <noscript><p class="noscript">Turn on JavaScript to see the bots, or join our Discord server to see them there.</p></noscript>
+        <!-- sync:menu -->
+        <label class="item">
+          <input type="radio" name="product" value="moderation" checked>
+          <span class="item-body">
+            <span class="item-emoji" aria-hidden="true">🛡️</span>
+            <span class="item-name">Moderation Bot</span>
+            <span class="item-price">€10<small>or €3 + €2/mo hosted</small></span>
+            <span class="item-desc">Keep your server safe and clean.</span>
+            <span class="item-details">
+              <ul><li>Kick, ban, unban and timeouts</li><li>Warnings: 3 warnings give an automatic 1 hour timeout</li><li>Spam filter for invite links, mention spam, flooding and your own blocked words</li><li>Purge messages, slowmode, lock and unlock channels</li><li>A log channel with a case number for every action</li></ul>
+              <span class="extra">Set up with one command: /setup</span>
+              
+              <span class="item-shots"><img src="img/moderation/1.png" width="668" height="560" alt="The /help command with all moderation commands" loading="lazy"><img src="img/moderation/2.png" width="692" height="392" alt="Setup turns on the spam filter and makes a log channel" loading="lazy"><img src="img/moderation/3.png" width="827" height="344" alt="The private log channel for your staff" loading="lazy"><img src="img/moderation/4.png" width="605" height="245" alt="The welcome message after adding the bot" loading="lazy"></span>
+            </span>
+          </span>
+        </label>
+        <label class="item">
+          <input type="radio" name="product" value="ticket">
+          <span class="item-body">
+            <span class="item-emoji" aria-hidden="true">🎫</span>
+            <span class="item-name">Ticket Bot</span>
+            <span class="item-price">€12<small>or €4 + €2/mo hosted</small></span>
+            <span class="item-desc">Professional support through tickets.</span>
+            <span class="item-details">
+              <ul><li>A ticket panel with a button, or a menu with several ticket types</li><li>A short question form before the ticket opens</li><li>A private channel for the member and your support team</li><li>Claim button, add or remove people, rename tickets</li><li>Every closed ticket saved as a transcript and sent to the member</li></ul>
+              <span class="extra">Set up with one command: /setup</span>
+              
+              <span class="item-shots"><img src="img/ticket/1.png" width="511" height="196" alt="The ticket panel with an Open a ticket button" loading="lazy"><img src="img/ticket/2.png" width="490" height="405" alt="The question form members fill in" loading="lazy"><img src="img/ticket/3.png" width="533" height="253" alt="A new ticket with Claim and Close buttons" loading="lazy"><img src="img/ticket/4.png" width="1089" height="404" alt="The transcript members get when their ticket closes" loading="lazy"></span>
+            </span>
+          </span>
+        </label>
+        <label class="item">
+          <input type="radio" name="product" value="economy">
+          <span class="item-body">
+            <span class="item-emoji" aria-hidden="true">💰</span>
+            <span class="item-name">Economy Bot</span>
+            <span class="item-price">€15<small>or €5 + €2/mo hosted</small></span>
+            <span class="item-desc">Coins, a shop and leaderboards for your community.</span>
+            <span class="item-details">
+              <ul><li>Coins from /daily with a streak bonus, /weekly, /work and chatting</li><li>A server shop that can sell roles, with optional limited stock</li><li>Leaderboard, balance with rank, paying friends and an inventory</li><li>Coinflip with a maximum bet, or turned off</li><li>Your own currency name and emoji, rewards and cooldowns</li></ul>
+              <span class="extra">Members can start right away with /daily</span>
+              
+              <span class="item-shots"><img src="img/economy/1.png" width="451" height="220" alt="The /daily reward" loading="lazy"><img src="img/economy/2.png" width="468" height="247" alt="The /balance card with rank and streak" loading="lazy"><img src="img/economy/3.png" width="532" height="194" alt="Earning coins with /work" loading="lazy"><img src="img/economy/4.png" width="602" height="278" alt="The welcome message after adding the bot" loading="lazy"></span>
+            </span>
+          </span>
+        </label>
+        <label class="item">
+          <input type="radio" name="product" value="custom">
+          <span class="item-body">
+            <span class="item-emoji" aria-hidden="true">⚙️</span>
+            <span class="item-name">Custom Bot</span>
+            <span class="item-price">from €30<small>or €20 + €3/mo hosted</small></span>
+            <span class="item-desc">A bot fully made to order. These are starting prices.</span>
+            <span class="item-details">
+              <ul><li>Your own commands and features</li><li>Your own name and avatar</li><li>Price and delivery time agreed in your ticket before we start</li></ul>
+              
+              <a class="extra" href="#custom">See examples of custom bots</a>
+              
+            </span>
+          </span>
+        </label>
+        <!-- /sync:menu -->
       </fieldset>
 
       <aside class="receipt" aria-labelledby="receipt-title">
         <h2 id="receipt-title">Your order</h2>
         <div class="receipt-line">
-          <span id="r-name">Moderation Bot</span>
-          <span id="r-price" class="amount">€5</span>
+          <span id="r-name">🛡️ Moderation Bot</span>
+          <span id="r-price" class="amount">€10</span>
         </div>
 
         <fieldset class="delivery" id="delivery">
@@ -64,18 +133,18 @@
               <span class="option-price" id="r-hosted-price">€3 + €2/month</span>
             </span>
           </label>
-          <p class="delivery-note" id="r-delivery-note"></p>
+          <p class="delivery-note" id="r-delivery-note">You buy the bot's code and get a step-by-step guide, and run it yourself. No monthly costs.</p>
         </fieldset>
 
         <div class="total">
           <span>To pay now</span>
-          <span id="r-total" class="amount">€5</span>
+          <span id="r-total" class="amount">€10</span>
         </div>
         <p class="total-note" id="r-total-note"></p>
 
         <a class="btn btn-wide" href="https://discord.gg/ByteShop" rel="noopener">Order in our Discord</a>
-        <p class="how" id="r-how"></p>
-        <p class="pay">Pay with <span id="r-pay"></span>. Payment details are only shared by staff in your ticket. Never pay someone who sends you a DM.</p>
+        <p class="how" id="r-how">In our server, open the order channel and pick Moderation Bot.</p>
+        <p class="pay">Pay with <span id="r-pay">PayPal or iDEAL / Wero</span>. Payment details are only shared by staff in your ticket. Never pay someone who sends you a DM.</p>
       </aside>
     </section>
 
@@ -141,10 +210,29 @@
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions</h2>
-      <div class="faq-list" id="faq-list"></div>
+      <div class="faq-list" id="faq-list">
+        <!-- sync:faq -->
+        <details><summary>How do I order a bot?</summary><p>Pick a product in the order channel. A private ticket opens where we help you.</p></details>
+        <details><summary>How long does delivery take?</summary><p>Ready-made bots usually within 1–3 days. Custom bots depend on the size of the project.</p></details>
+        <details><summary>How can I pay?</summary><p>See the payment-methods channel. Payment is only arranged inside your ticket.</p></details>
+        <details><summary>Do I get support after buying?</summary><p>Yes! Customers get access to the Customers area, including bot-help.</p></details>
+        <details><summary>Can you host the bot for me?</summary><p>Yes! When you order, choose ☁️ Hosted by ByteShop and we keep your bot online 24/7 for a small monthly fee. Hosting is also the cheapest way to start. Or choose 📥 Self-host: you buy the code and run it yourself, with no monthly costs.</p></details>
+        <!-- /sync:faq -->
+      </div>
       <details class="terms">
         <summary>Terms of sale</summary>
-        <ol id="terms-list"></ol>
+        <ol id="terms-list">
+          <!-- sync:terms -->
+        <li>Payment is made in advance, before we start building your bot.</li>
+          <li>Ready-made bots are delivered within 1–3 days after payment. Custom bots: delivery time is agreed in your ticket.</li>
+          <li>Refunds are possible as long as we have not started working on your bot. After delivery, no refunds.</li>
+          <li>You get 14 days of free bug fixes after delivery. New features cost extra.</li>
+          <li>Purchased bots are for your own server(s) only and may not be resold or shared.</li>
+          <li>The ByteShop branding and credits in a bot may not be removed or changed.</li>
+          <li>Hosting by ByteShop is paid per month in advance. If you don't renew, your bot goes offline until you pay again.</li>
+          <li>By ordering, you agree to these terms.</li>
+          <!-- /sync:terms -->
+        </ol>
       </details>
     </section>
   </main>
@@ -157,6 +245,7 @@
   </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
